@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI Vibe Coder IDE - Onion P2P</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas,monospace;
+}
+
+body{
+    background:#0a0d12;
+    color:#00ff99;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+header{
+    height:60px;
+    background:#111827;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+    border-bottom:1px solid #00ff99;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.status{
+    color:#66ffff;
+}
+
+.container{
+    flex:1;
+    display:grid;
+    grid-template-columns:250px 1fr 350px;
+}
+
+.sidebar{
+    background:#0f172a;
+    border-right:1px solid #1f2937;
+    padding:15px;
+}
+
+.editor{
+    display:flex;
+    flex-direction:column;
+}
+
+.toolbar{
+    height:40px;
+    background:#111827;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 10px;
+}
+
+button{
+    background:#00aa66;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00cc77;
+}
+
+textarea{
+    flex:1;
+    background:#090b10;
+    color:#00ff99;
+    border:none;
+    resize:none;
+    padding:15px;
+    font-size:14px;
+}
+
+.rightpanel{
+    background:#0f172a;
+    border-left:1px solid #1f2937;
+    display:flex;
+    flex-direction:column;
+}
+
+.panel{
+    padding:10px;
+    border-bottom:1px solid #1f2937;
+}
+
+.chat{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.messages{
+    flex:1;
+    overflow:auto;
+    padding:10px;
+}
+
+.msg{
+    margin-bottom:10px;
+    padding:8px;
+    background:#111827;
+    border-left:3px solid #00ff99;
+}
+
+.chatInput{
+    display:flex;
+}
+
+.chatInput input{
+    flex:1;
+    padding:10px;
+    background:#111827;
+    color:white;
+    border:none;
+}
+
+.terminal{
+    height:180px;
+    overflow:auto;
+    background:black;
+    color:#00ff99;
+    padding:10px;
+}
+
+.peer{
+    padding:5px;
+    margin:5px 0;
+    background:#111827;
+}
+
+.route{
+    color:#66ffff;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">AI VIBE CODER IDE</div>
+    <div class="status">ONION P2P NETWORK ACTIVE</div>
+</header>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h3>Peers</h3>
+
+        <div class="peer">peer-7fa2.onion</div>
+        <div class="peer">peer-a9c1.onion</div>
+        <div class="peer">peer-88bc.onion</div>
+
+        <br>
+
+        <h3>Route</h3>
+
+        <div class="route">
+            Node-A<br>
+            ↓<br>
+            Node-B<br>
+            ↓<br>
+            Node-C<br>
+            ↓<br>
+            Destination
+        </div>
+
+    </div>
+
+    <div class="editor">
+
+        <div class="toolbar">
+            <button onclick="runCode()">Run</button>
+            <button onclick="saveCode()">Save</button>
+            <button onclick="generateCode()">AI Generate</button>
+        </div>
+
+<textarea id="code">
+# AI Vibe Coder IDE
+
+def hello():
+    print("Hello Onion Network")
+
+hello()
+</textarea>
+
+<div class="terminal" id="terminal">
+AI Terminal Ready...
+</div>
+
+    </div>
+
+    <div class="rightpanel">
+
+        <div class="panel">
+            <b>Onion Route Monitor</b><br><br>
+            Encryption: AES-256<br>
+            Tunnel: Active<br>
+            P2P Mesh: Connected<br>
+            Latency: 34ms
+        </div>
+
+        <div class="chat">
+
+            <div class="messages" id="messages">
+                <div class="msg">
+                    AI Agent: Ready to assist coding tasks.
+                </div>
+            </div>
+
+            <div class="chatInput">
+                <input id="prompt" placeholder="Ask AI...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function log(text){
+    let t=document.getElementById("terminal");
+    t.innerHTML += "<br>"+text;
+    t.scrollTop=t.scrollHeight;
+}
+
+function runCode(){
+    log("Compiling project...");
+    setTimeout(()=>{
+        log("Executing through Onion P2P route...");
+    },500);
+
+    setTimeout(()=>{
+        log("Execution complete.");
+    },1000);
+}
+
+function saveCode(){
+    log("Project saved locally.");
+}
+
+function generateCode(){
+
+    let editor=document.getElementById("code");
+
+    editor.value += `
+
+# AI Generated Function
+def onion_route():
+    print("Secure P2P route established")
+`;
+
+    log("AI generated code block.");
+}
+
+function sendMessage(){
+
+    let input=document.getElementById("prompt");
+    let text=input.value.trim();
+
+    if(!text) return;
+
+    let msgs=document.getElementById("messages");
+
+    msgs.innerHTML += `
+    <div class="msg">
+        User: ${text}
+    </div>`;
+
+    msgs.innerHTML += `
+    <div class="msg">
+        AI: Suggestion processed via encrypted onion route.
+    </div>`;
+
+    input.value="";
+    msgs.scrollTop=msgs.scrollHeight;
+}
+
+setInterval(()=>{
+    const latency=Math.floor(Math.random()*50)+20;
+    document.querySelector(".panel").innerHTML=
+    `
+    <b>Onion Route Monitor</b><br><br>
+    Encryption: AES-256<br>
+    Tunnel: Active<br>
+    P2P Mesh: Connected<br>
+    Latency: ${latency}ms
+    `;
+},3000);
+
+</script>
+
+</body>
+</html>
